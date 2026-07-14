@@ -79,6 +79,18 @@ npm install
 npm run dev
 ```
 
+For authentication, create `.env.local` from `.env.example` and set your
+Supabase project values:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+In Supabase Auth URL Configuration, set the local Site URL to
+`http://localhost:3000` and allow `http://localhost:3000/auth/callback` as a
+redirect URL. Use the equivalent HTTPS production URL after deployment.
+
 Open `http://localhost:3000` in a browser.
 
 Useful verification commands:
@@ -91,11 +103,13 @@ npm run build
 
 ## Current Implementation Status
 
-The frontend foundation is scaffolded with Next.js App Router, strict
-TypeScript, Tailwind CSS, ESLint, and centralized Russian/Kazakh translations.
-Russian is the default locale. The public landing page, sign-in page, and
-dashboard are development placeholders only.
+The frontend foundation uses Next.js App Router, strict TypeScript, Tailwind
+CSS, ESLint, and centralized Russian/Kazakh translations. Russian is the
+default locale. Supabase email/password authentication is configured through
+cookie-based SSR clients when `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` are provided. The dashboard remains a protected
+development placeholder; it contains no Organization or business data.
 
-Supabase, authentication, database schema, tenant data, conversations,
-bookings, AI, CRM, billing, and analytics are not implemented yet. The next
-approved implementation step is documented in [Tasks](docs/TASKS.md).
+The database schema, Organizations, tenant data, conversations, bookings, AI,
+CRM, billing, and analytics are not implemented yet. The next approved
+implementation step is documented in [Tasks](docs/TASKS.md).
