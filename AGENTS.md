@@ -249,3 +249,23 @@ Before application code, maintain these documents:
 
 When multiple solutions exist, choose the one that is easier to maintain,
 extend, understand, and verify for a solo founder building a narrow MVP.
+
+## UI and Design
+
+Before making any user interface or user experience changes, read and follow:
+
+* `docs/DESIGN_SYSTEM.md`
+
+This document is the source of truth for visual design, responsive behavior,
+accessibility, localization, component consistency, and UX patterns.
+
+Do not introduce a conflicting visual style or redesign business logic without
+explicit approval.
+
+### Required UI Workflow
+
+- Before making any UI or UX change, read and follow `docs/DESIGN_SYSTEM.md`.
+- Do not introduce visual patterns that conflict with that document.
+- Do not change business logic during design work unless explicitly requested.
+- All new user-facing strings must use the existing Russian and Kazakh
+  localization system.

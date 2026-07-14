@@ -1,22 +1,16 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { useLocale } from "@/i18n/locale-provider";
+import { DashboardPlaceholder } from "@/app/dashboard/dashboard-placeholder";
+import { getCurrentUser } from "@/lib/auth/current-user";
 
-export default function DashboardPage() {
-  const { translations } = useLocale();
+export const dynamic = "force-dynamic";
 
-  return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <p className="text-sm font-semibold text-[var(--color-accent)]">
-        {translations.common.development}
-      </p>
-      <h1 className="mt-3 text-3xl font-semibold">{translations.dashboard.title}</h1>
-      <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--color-text-muted)]">
-        {translations.dashboard.description}
-      </p>
-      <div className="mt-8 border border-dashed border-[var(--color-border)] bg-white p-6 text-[var(--color-text-muted)]">
-        {translations.dashboard.placeholder}
-      </div>
-    </section>
-  );
+export default async function DashboardPage() {
+  const { configured, user } = await getCurrentUser();
+
+  if (configured && !user) {
+    redirect("/sign-in");
+  }
+
+  return <DashboardPlaceholder configured={configured} email={user?.email} />;
 }

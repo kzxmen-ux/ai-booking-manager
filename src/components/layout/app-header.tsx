@@ -1,32 +1,43 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
+import { buttonStyles } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/ui/locale-switcher";
 import { useLocale } from "@/i18n/locale-provider";
+import { cn } from "@/lib/utils";
 
 export function AppHeader() {
   const { translations } = useLocale();
+  const pathname = usePathname();
 
   return (
-    <header className="border-b border-[var(--color-border)] bg-white">
-      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--surface)]">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 sm:flex-nowrap sm:px-6 lg:px-8">
         <Link
-          className="text-sm font-semibold tracking-wide text-[var(--color-text)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)]"
+          className="shrink-0 rounded-[var(--radius-sm)] text-sm font-semibold text-[var(--text-primary)]"
           href="/"
         >
           {translations.common.productName}
         </Link>
-        <nav aria-label={translations.common.productName} className="flex items-center gap-4">
-          <Link className="nav-link" href="/">
+        <nav aria-label={translations.navigation.navigationLabel} className="flex min-w-0 items-center justify-end gap-1 sm:gap-2">
+          <Link
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={cn(
+              buttonStyles({ size: "md", variant: "ghost" }),
+              "hidden min-h-11 sm:inline-flex",
+              pathname === "/" && "bg-[var(--color-primary-50)] text-[var(--color-primary-800)]",
+            )}
+            href="/"
+          >
             {translations.navigation.home}
           </Link>
-          <Link className="nav-link" href="/sign-in">
-            {translations.navigation.signIn}
-          </Link>
-          <Link className="nav-link" href="/dashboard">
-            {translations.navigation.dashboard}
-          </Link>
+          {pathname !== "/sign-in" ? (
+            <Link className={buttonStyles({ className: "min-h-11", size: "md" })} href="/sign-in">
+              {translations.navigation.signIn}
+            </Link>
+          ) : null}
           <LocaleSwitcher />
         </nav>
       </div>

@@ -1,34 +1,84 @@
 export interface TranslationDictionary {
   navigation: {
-    home: string;
-    signIn: string;
     dashboard: string;
+    home: string;
     language: string;
+    navigationLabel: string;
+    signIn: string;
   };
   locales: {
-    ru: string;
     kk: string;
+    ru: string;
   };
   landing: {
-    eyebrow: string;
-    title: string;
     description: string;
+    category: string;
     primaryAction: string;
+    preview: {
+      bookingTitle: string;
+      customerName: string;
+      duration: string;
+      durationLabel: string;
+      message: string;
+      messageLabel: string;
+      reservationNote: string;
+      schedule: readonly { availability: string; time: string }[];
+      scheduleTitle: string;
+      service: string;
+      serviceLabel: string;
+      status: string;
+      staff: string;
+      staffLabel: string;
+      systemMessage: string;
+      time: string;
+      timeLabel: string;
+      title: string;
+      weekdays: readonly string[];
+    };
+    title: string;
     secondaryAction: string;
-    scopeTitle: string;
-    scopeDescription: string;
-    localeTitle: string;
-    localeDescription: string;
+    valuePoints: readonly string[];
   };
   signIn: {
-    title: string;
+    configurationRequired: string;
     description: string;
-    placeholder: string;
+    emailLabel: string;
+    passwordConfirmationLabel: string;
+    errors: {
+      confirmationFailed: string;
+      emailAlreadyRegistered: string;
+      emailNotConfirmed: string;
+      emailRateLimitExceeded: string;
+      invalidEmail: string;
+      invalidCredentials: string;
+      invalidProjectConfiguration: string;
+      networkFailure: string;
+      passwordMismatch: string;
+      signUpDisabled: string;
+      unavailable: string;
+      weakPassword: string;
+    };
+    hidePassword: string;
+    loading: string;
+    passwordLabel: string;
+    showPassword: string;
+    signInTab: string;
+    signOut: string;
+    signUpTab: string;
+    signedUp: string;
+    submitSignIn: string;
+    submitSignUp: string;
+    title: string;
   };
   dashboard: {
-    title: string;
+    configurationRequired: string;
     description: string;
-    placeholder: string;
+    emailLabel: string;
+    nextStep: string;
+    setupDescription: string;
+    setupItems: readonly string[];
+    setupTitle: string;
+    title: string;
   };
   common: {
     development: string;
