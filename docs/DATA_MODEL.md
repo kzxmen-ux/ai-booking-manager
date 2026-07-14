@@ -20,9 +20,9 @@ requirements.
 
 ### Organization
 
-- `id`, `name`, `public_id`, `created_at`, `updated_at`
-- `public_id` is a random, non-sequential identifier for public chat URLs. It
-  is not an authorization credential.
+- `id`, `name`, `created_by_user_id`, `created_at`, `updated_at`
+- A random, non-sequential public identifier will be added with public chat
+  URLs. It must not be an authorization credential.
 
 ### Organization Member
 

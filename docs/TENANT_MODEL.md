@@ -48,9 +48,10 @@ the role. At least one active owner must remain in every Organization.
 - Private writes require both a role predicate and tenant predicate. `UPDATE`
   policies must use both `USING` and `WITH CHECK` so a user cannot move a row to
   another Organization.
-- The membership table itself allows a user to read their own memberships;
-  owner-only rules control membership changes. The SQL design must avoid policy
-  recursion when checking membership.
+- The membership table allows an active owner to read all memberships in their
+  Organization. A non-owner may read only their own membership rows; no direct
+  browser membership changes exist in this milestone. The SQL design must avoid
+  policy recursion when checking membership.
 - RLS is defense in depth for server-side service-role operations. A service
   role key is server-only and never replaces application authorization.
 
@@ -72,7 +73,8 @@ the role. At least one active owner must remain in every Organization.
 Public visitors are not Organization members. They never query tenant tables
 through the Supabase browser client.
 
-1. A server route resolves an enabled Organization by random `public_id`.
+1. A future server route resolves an enabled Organization by a random public
+   identifier added with public chat URLs.
 2. The server creates or reuses a Customer and creates a Conversation.
 3. It generates a high-entropy conversation token, stores only its hash, and
    sets the raw token in a secure, HttpOnly, SameSite cookie scoped to the
