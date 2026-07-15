@@ -5,10 +5,15 @@ import { usePathname } from "next/navigation";
 
 import { buttonStyles } from "@/components/ui/button";
 import { LocaleSwitcher } from "@/components/ui/locale-switcher";
+import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { useLocale } from "@/i18n/locale-provider";
 import { cn } from "@/lib/utils";
 
-export function AppHeader() {
+interface AppHeaderProps {
+  isAuthenticated: boolean;
+}
+
+export function AppHeader({ isAuthenticated }: Readonly<AppHeaderProps>) {
   const { translations } = useLocale();
   const pathname = usePathname();
 
@@ -33,7 +38,22 @@ export function AppHeader() {
           >
             {translations.navigation.home}
           </Link>
-          {pathname !== "/sign-in" ? (
+          {isAuthenticated ? (
+            <>
+              <Link
+                aria-current={pathname === "/dashboard" ? "page" : undefined}
+                className={cn(
+                  buttonStyles({ size: "md", variant: "ghost" }),
+                  "min-h-11",
+                  pathname === "/dashboard" && "bg-[var(--color-primary-50)] text-[var(--color-primary-800)]",
+                )}
+                href="/dashboard"
+              >
+                {translations.navigation.dashboard}
+              </Link>
+              <SignOutButton className="min-h-11 shrink-0" />
+            </>
+          ) : pathname !== "/sign-in" ? (
             <Link className={buttonStyles({ className: "min-h-11", size: "md" })} href="/sign-in">
               {translations.navigation.signIn}
             </Link>

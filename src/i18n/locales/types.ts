@@ -73,15 +73,43 @@ export interface TranslationDictionary {
   dashboard: {
     configurationRequired: string;
     description: string;
-    emailLabel: string;
     nextStep: string;
-    setupDescription: string;
-    setupItems: readonly string[];
-    setupTitle: string;
+    organizationLabel: string;
+    resolutionRequiredDescription: string;
+    resolutionRequiredTitle: string;
+    roleLabel: string;
+    roles: {
+      admin: string;
+      owner: string;
+      staff: string;
+    };
+    setupReadyDescription: string;
+    setupReadyTitle: string;
+    title: string;
+    unavailableDescription: string;
+    unavailableTitle: string;
+  };
+  onboarding: {
+    alreadyHasOrganization: string;
+    configurationError: string;
+    description: string;
+    displayNameLabel: string;
+    displayNamePlaceholder: string;
+    errors: {
+      invalidDisplayName: string;
+      invalidOrganizationName: string;
+      unavailable: string;
+    };
+    loading: string;
+    organizationNameLabel: string;
+    organizationNamePlaceholder: string;
+    resolutionRequiredDescription: string;
+    resolutionRequiredTitle: string;
+    submit: string;
+    success: string;
     title: string;
   };
   common: {
-    development: string;
     productName: string;
   };
 }

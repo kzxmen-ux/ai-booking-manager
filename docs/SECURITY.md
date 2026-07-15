@@ -21,13 +21,28 @@ RLS requirements:
 
 The complete MVP permission matrix is defined in `TENANT_MODEL.md`.
 
+## Organization Bootstrap RPC
+
+`public.create_organization(text, text)` is the sole browser-callable bootstrap
+RPC. It is `SECURITY DEFINER` because one transaction must create the profile,
+Organization, and owner membership while direct table inserts remain unavailable.
+It has a fixed `search_path` and the implementation derives the actor only from
+`auth.uid()`.
+
+`PUBLIC`, `anon`, and `service_role` have no `EXECUTE` privilege on this RPC.
+Only `authenticated` may execute it. The private bootstrap implementation is
+not directly executable by API roles. Private membership helpers remain
+executable by `authenticated` only because RLS policy evaluation requires them;
+the `private` schema itself is not exposed through the Data API.
+
 ## Public Conversations
 
-Public visitors do not access Supabase tables directly. Server routes resolve a
-random public Organization identifier, create a high-entropy conversation token,
-store only its hash, and set the raw value in a secure HttpOnly SameSite cookie.
-Every public message, Booking, cancellation, and reschedule request must match
-that token to the same Conversation and Organization.
+Public visitors do not access Supabase tables directly. When public chat URLs
+are implemented, server routes will resolve a random public Organization
+identifier, create a high-entropy conversation token, store only its hash, and
+set the raw value in a secure HttpOnly SameSite cookie. Every public message,
+Booking, cancellation, and reschedule request must match that token to the same
+Conversation and Organization.
 
 Public routes reject raw Organization IDs, arbitrary conversation IDs, and
 client-supplied Booking states. Apply basic per-IP and per-conversation rate

@@ -26,8 +26,9 @@ traces, SQL errors, provider responses, or cross-tenant existence.
 - Private routes authenticate with Supabase Auth, resolve Organization context,
   check the role capability, validate input, and use RLS-aware access.
 - All referenced tenant IDs must be verified against the same Organization.
-- Public routes run only on the server, validate `public_id` and the hashed
-  conversation token, and never allow direct anonymous table access.
+- Future public routes run only on the server, validate a dedicated random
+  public Organization identifier and the hashed conversation token, and never
+  allow direct anonymous table access.
 - Customer messages include `client_message_id`; retrying it returns the stored
   result rather than duplicating processing or bookings.
 - Booking state mutations are idempotent and the database constraint decides
@@ -51,8 +52,9 @@ status/date fields.
 
 ## Public Conversation Boundaries
 
-- Start conversation: accepts Organization `public_id`, validates public chat
-  is enabled, establishes the secure conversation cookie, and returns only safe
+- Start conversation: once public chat is implemented, accepts the dedicated
+  random public Organization identifier, validates public chat is enabled,
+  establishes the secure conversation cookie, and returns only safe
   conversation state.
 - Send message: requires the conversation cookie and `client_message_id`; stores
   the customer message and returns a validated AI or fallback reply.
@@ -68,9 +70,11 @@ ID, or client-provided Booking status.
 ## CRM Webhook Boundary
 
 The MVP may send a versioned, server-originated generic webhook after a lead or
-Booking transition. It includes an event ID, Organization public identifier,
-event type, and the minimal permitted customer/booking fields. The configured
-URL must be HTTPS and webhook failure must not roll back a successful Booking.
+Booking transition. It includes an event ID, event type, and the minimal
+permitted customer/booking fields. A future public Organization identifier, if
+needed in that payload, must be introduced with the public route that uses it.
+The configured URL must be HTTPS and webhook failure must not roll back a
+successful Booking.
 
 MVP does not implement an outbox, delivery guarantees, or retry scheduler.
 Webhook signing method and payload version must be fixed before enabling this
