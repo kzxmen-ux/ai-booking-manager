@@ -1,5 +1,6 @@
 import "server-only";
 
+import { bookingsConflictProvider } from "@/lib/bookings/booking-conflicts";
 import { mapBusinessSetupDatabaseError } from "@/lib/business-setup/database-errors";
 import { getBusinessSetupContext } from "@/lib/business-setup/organization-access";
 import type { BusinessSetupResult } from "@/lib/business-setup/types";
@@ -17,11 +18,7 @@ import {
   MINIMUM_BOOKING_LEAD_MINUTES,
   SLOT_GRID_MINUTES,
 } from "./constants";
-import {
-  emptyBookingConflictProvider,
-  organizationTimeZoneProvider,
-  systemSchedulingClock,
-} from "./runtime";
+import { organizationTimeZoneProvider, systemSchedulingClock } from "./runtime";
 import {
   addLocalDays,
   compareLocalDates,
@@ -225,13 +222,18 @@ export async function calculateAvailableSlots(
   const exceptions = mapExceptions(exceptionsData);
   if (!workingHours || !exceptions) return { kind: "unavailable" };
 
-  const conflictProvider = dependencies.conflictProvider ?? emptyBookingConflictProvider;
-  const conflicts = await conflictProvider.listConfirmedBusyRanges({
-    endAt: rangeEnd.instant.toISOString(),
-    organizationId,
-    staffMemberIds: [staffMemberId.value],
-    startAt: rangeStart.instant.toISOString(),
-  });
+  const conflictProvider = dependencies.conflictProvider ?? bookingsConflictProvider;
+  let conflicts: ReadonlyMap<string, readonly UtcRange[]>;
+  try {
+    conflicts = await conflictProvider.listConfirmedBusyRanges({
+      endAt: rangeEnd.instant.toISOString(),
+      organizationId,
+      staffMemberIds: [staffMemberId.value],
+      startAt: rangeStart.instant.toISOString(),
+    });
+  } catch {
+    return { kind: "unavailable" };
+  }
   const staffConflicts = normalizeRanges(conflicts.get(staffMemberId.value) ?? []);
   const slots: AvailableSlot[] = [];
 
