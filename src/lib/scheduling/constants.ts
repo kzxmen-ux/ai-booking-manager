@@ -1,0 +1,6 @@
+export const ORGANIZATION_TIME_ZONE = "Asia/Almaty";
+export const SLOT_GRID_MINUTES = 15;
+export const MINIMUM_BOOKING_LEAD_MINUTES = 60;
+export const MAXIMUM_BOOKING_WINDOW_DAYS = 60;
+export const MAXIMUM_WEEKLY_INTERVALS = 70;
+export const MAXIMUM_EXCEPTION_REASON_LENGTH = 500;

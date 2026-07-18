@@ -18,6 +18,7 @@ export function mapBusinessSetupDatabaseError(
     case "P0002":
       return "not-found";
     case "23505":
+    case "23P01":
       return "conflict";
     case "42501":
       return "forbidden";
