@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:bookings": "node --test tests/bookings.test.mjs",
     "test:scheduling": "node --test tests/scheduling-availability.test.mjs"
   },
   "dependencies": {
